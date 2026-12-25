@@ -1,0 +1,9 @@
+# Godot's import cache (rebuilt automatically)
+.godot/
+# The engine itself: download it from https://godotengine.org
+tools/godot/
+# Builds and local test output
+build/
+tests/shots/*
+!tests/shots/.gdignore
+*.tmp

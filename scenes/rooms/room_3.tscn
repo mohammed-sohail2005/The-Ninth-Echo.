@@ -1,0 +1,340 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/room.gd" id="room"]
+[ext_resource type="Script" path="res://scripts/parts/solid.gd" id="solid"]
+[ext_resource type="Script" path="res://scripts/parts/fragment.gd" id="frag"]
+[ext_resource type="Script" path="res://scripts/parts/veil.gd" id="veil"]
+[ext_resource type="Script" path="res://scripts/parts/echo_text.gd" id="text"]
+[ext_resource type="Script" path="res://scripts/parts/law_object.gd" id="law"]
+[ext_resource type="Script" path="res://scripts/parts/plate.gd" id="plate"]
+[ext_resource type="Script" path="res://scripts/parts/door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/parts/room_light.gd" id="light"]
+
+[sub_resource type="BoxShape3D" id="exit"]
+size = Vector3(2, 3, 1.5)
+
+[node name="Room3" type="Node3D"]
+script = ExtResource("room")
+title = "The Missing Floor"
+opening_lines = PackedStringArray("I remember this part being harder.", "Or perhaps you have done it before.")
+echo_lines = PackedStringArray("Some walls are only as solid as the world they stand in.")
+door_lines = PackedStringArray("You always did know the way out. It was the way in that you hid.")
+hints = PackedStringArray("There is a second clock behind the amber veil. The veil belongs to the Room.", "Lightness lets you carry the slab. Stillness will hold it in mid-air, and trading gives you Lightness back.", "Give Lightness to the slab. In the Echo, take Stillness from the clock. Back in the Room, carry the slab to the edge, hold it low over the gap and give it Stillness. Cross, then use Lightness on the far block to put it on the plate, and take it back.")
+
+[node name="Spawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, 9)
+
+[node name="FloorSouth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6, 6.625)
+script = ExtResource("solid")
+size = Vector3(10, 12, 7.25)
+color = Color(0.4, 0.28, 0.2, 1)
+pattern = 1
+
+[node name="FloorNorth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6, -10.125)
+script = ExtResource("solid")
+size = Vector3(10, 12, 8.25)
+color = Color(0.4, 0.28, 0.2, 1)
+pattern = 1
+
+[node name="Pit" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.5, -1.5)
+script = ExtResource("solid")
+size = Vector3(10, 1, 9.5)
+color = Color(0.38, 0.34, 0.33, 1)
+pattern = 0
+
+[node name="Ceiling" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.25, -2)
+script = ExtResource("solid")
+size = Vector3(11, 0.5, 25)
+color = Color(0.3, 0.24, 0.21, 1)
+pattern = 0
+
+[node name="WallSouth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 10.5)
+script = ExtResource("solid")
+size = Vector3(10, 18, 0.5)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 2
+
+[node name="WallNorthWest" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -3, -14.25)
+script = ExtResource("solid")
+size = Vector3(4, 18, 0.5)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 2
+
+[node name="WallNorthEast" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -3, -14.25)
+script = ExtResource("solid")
+size = Vector3(4, 18, 0.5)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 2
+
+[node name="Lintel" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -14.25)
+script = ExtResource("solid")
+size = Vector3(2, 3, 0.5)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 2
+
+[node name="WallWestSouth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, -3, 5.25)
+script = ExtResource("solid")
+size = Vector3(0.5, 18, 10.5)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 2
+
+[node name="WallWestNorth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, -3, -8.25)
+script = ExtResource("solid")
+size = Vector3(0.5, 18, 12.5)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 2
+
+[node name="NookLintel" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 4.2, -1)
+script = ExtResource("solid")
+size = Vector3(0.5, 3.6, 2)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 2
+
+[node name="NookSill" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, -6, -1)
+script = ExtResource("solid")
+size = Vector3(0.5, 12, 2)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 2
+
+[node name="NookFloor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, -0.25, -1)
+script = ExtResource("solid")
+size = Vector3(1.4, 0.5, 3)
+color = Color(0.4, 0.28, 0.2, 1)
+pattern = 1
+
+[node name="NookBack" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, 1.2, -1)
+script = ExtResource("solid")
+size = Vector3(0.4, 2.4, 3)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 2
+
+[node name="NookNorth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 1.2, -2.25)
+script = ExtResource("solid")
+size = Vector3(1.4, 2.4, 0.5)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 2
+
+[node name="NookSouth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 1.2, 0.25)
+script = ExtResource("solid")
+size = Vector3(1.4, 2.4, 0.5)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 2
+
+[node name="NookCeiling" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 2.65, -1)
+script = ExtResource("solid")
+size = Vector3(1.4, 0.5, 3)
+color = Color(0.3, 0.24, 0.21, 1)
+pattern = 0
+
+[node name="Fragment" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 0.9, -1)
+script = ExtResource("frag")
+id = "floor"
+text = "a voice on an answering machine, wiped before the last message."
+
+[node name="WallEastSouth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, -3, 8.75)
+script = ExtResource("solid")
+size = Vector3(0.5, 18, 3.5)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 2
+
+[node name="WallEastNorth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, -3, -4.75)
+script = ExtResource("solid")
+size = Vector3(0.5, 18, 19.5)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 2
+
+[node name="AlcoveLintel" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 4.3, 6)
+script = ExtResource("solid")
+size = Vector3(0.5, 3.4, 2)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 2
+
+[node name="AlcoveSill" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, -6, 6)
+script = ExtResource("solid")
+size = Vector3(0.5, 12, 2)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 2
+
+[node name="AlcoveFloor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, -0.25, 6)
+script = ExtResource("solid")
+size = Vector3(1.8, 0.5, 3)
+color = Color(0.4, 0.28, 0.2, 1)
+pattern = 1
+
+[node name="AlcoveBack" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1.3, 6)
+script = ExtResource("solid")
+size = Vector3(0.4, 2.6, 3)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 2
+
+[node name="AlcoveNorth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 1.3, 4.75)
+script = ExtResource("solid")
+size = Vector3(1.8, 2.6, 0.5)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 2
+
+[node name="AlcoveSouth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 1.3, 7.25)
+script = ExtResource("solid")
+size = Vector3(1.8, 2.6, 0.5)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 2
+
+[node name="AlcoveCeiling" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 2.85, 6)
+script = ExtResource("solid")
+size = Vector3(1.8, 0.5, 3)
+color = Color(0.3, 0.24, 0.21, 1)
+pattern = 0
+
+[node name="Veil" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 1.3, 6)
+script = ExtResource("veil")
+size = Vector3(0.15, 2.6, 2)
+solid_in = 0
+
+[node name="EchoText" type="Label3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.97, 2.3, 5)
+script = ExtResource("text")
+text = "Light things travel.
+Still things carry."
+
+[node name="Lamp" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.6, 6.2)
+script = ExtResource("law")
+kind = 2
+size = Vector3(0.5, 0.5, 0.5)
+start_law = 1
+weight = 5.0
+
+[node name="Slab" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.15, 5.4)
+script = ExtResource("law")
+kind = 1
+size = Vector3(2, 0.3, 3)
+start_law = 0
+weight = 120.0
+
+[node name="Clock" type="RigidBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.4, 1.5, 6)
+script = ExtResource("law")
+kind = 3
+size = Vector3(0.9, 0.9, 0.25)
+start_law = 2
+weight = 15.0
+
+[node name="FarBlock" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.6, -8)
+script = ExtResource("law")
+kind = 0
+size = Vector3(1.2, 1.2, 1.2)
+start_law = 0
+weight = 120.0
+
+[node name="Plate" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.01, -11)
+script = ExtResource("plate")
+
+[node name="Door" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -14.25)
+script = ExtResource("door")
+plates = Array[NodePath]([NodePath("../Plate")])
+
+[node name="Overhead" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 5.9, 6.2)
+script = ExtResource("light")
+light_energy = 3.2
+spot_range = 12
+spot_angle = 68.0
+spot_attenuation = 0.7
+casts_shadow = true
+
+[node name="Overhead2" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 5.9, -0.8)
+script = ExtResource("light")
+light_energy = 2.4
+spot_range = 12
+spot_angle = 68.0
+spot_attenuation = 0.7
+casts_shadow = true
+
+[node name="Overhead3" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 5.9, -10)
+script = ExtResource("light")
+light_energy = 3.2
+spot_range = 12
+spot_angle = 68.0
+spot_attenuation = 0.7
+casts_shadow = true
+
+[node name="PassageFloor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -16.25)
+script = ExtResource("solid")
+size = Vector3(3, 1, 3.5)
+color = Color(0.4, 0.28, 0.2, 1)
+pattern = 1
+
+[node name="PassageWest" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1.5, -16.25)
+script = ExtResource("solid")
+size = Vector3(0.5, 3, 3.5)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 0
+
+[node name="PassageEast" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.5, -16.25)
+script = ExtResource("solid")
+size = Vector3(0.5, 3, 3.5)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 0
+
+[node name="PassageCeiling" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, -16.25)
+script = ExtResource("solid")
+size = Vector3(3, 0.5, 3.5)
+color = Color(0.3, 0.24, 0.21, 1)
+pattern = 0
+
+[node name="PassageEnd" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -18.25)
+script = ExtResource("solid")
+size = Vector3(3, 3, 0.5)
+color = Color(0.44, 0.35, 0.31, 1)
+pattern = 0
+
+[node name="Glow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -17.1)
+script = ExtResource("light")
+light_energy = 1.2
+omni_range = 4
+
+[node name="Exit" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -16.7)
+
+[node name="Shape" type="CollisionShape3D" parent="Exit"]
+shape = SubResource("exit")

@@ -1,0 +1,55 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+
+config_version=5
+
+[application]
+
+config/name="The Ninth Echo"
+config/version="0.1.0"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+boot_splash/bg_color=Color(0.027, 0.027, 0.045, 1)
+boot_splash/show_image=false
+config/icon="res://assets/icon.svg"
+
+[autoload]
+
+Settings="*res://scripts/autoload/settings.gd"
+Progress="*res://scripts/autoload/progress.gd"
+Sfx="*res://scripts/autoload/sfx.gd"
+Echo="*res://scripts/autoload/echo.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[layer_names]
+
+3d_physics/layer_1="solids"
+3d_physics/layer_2="law objects"
+3d_physics/layer_3="player"
+3d_physics/layer_4="veils"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+3d/default_gravity=14.0
+common/physics_interpolation=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.027, 0.027, 0.045, 1)
+
+[shader_globals]
+
+echo_amount={
+"type": "float",
+"value": 0.0
+}
